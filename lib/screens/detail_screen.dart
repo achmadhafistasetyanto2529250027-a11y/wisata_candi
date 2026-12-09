@@ -70,7 +70,8 @@ class _DetailScreenState extends State<DetailScreen> {
             Stack(
               children: [
                 // image utama
-                Padding(
+                Hero(tag: widget.candi.imageAsset,
+                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(20),
@@ -81,6 +82,7 @@ class _DetailScreenState extends State<DetailScreen> {
                       fit: BoxFit.cover,
                     ),
                   ),
+                ),
                 ),
                 Padding(
                   padding:
