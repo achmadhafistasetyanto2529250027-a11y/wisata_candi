@@ -44,4 +44,17 @@ var candiList = [
       'https://picsum.photos/id/21/300/200',
     ],
   ),
+   Candi(
+    name: 'Candi sewu',
+    location: 'Magelang, Jawa Tengah',
+    description:
+        'Candi sewu adalah candi Buddha yang terletak tidak jauh dari Borobudur dan menyimpan tiga arca besar di dalam bilik utamanya.',
+    built: 'Abad ke-8',
+    type: 'Candi Buddha',
+    imageAsset: 'images/sewu.jpeg',
+    imageUrls: [
+      'https://picsum.photos/id/20/300/200',
+      'https://picsum.photos/id/21/300/200',
+    ],
+  ),
 ];

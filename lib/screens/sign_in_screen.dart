@@ -17,7 +17,7 @@ class _SignInScreenState extends State<SignInScreen> {
   bool _isSignedIn = false;
   bool _obscurePassword = true;
 
-  Future> _retrieveAndDecryptDataFromPrefs(
+  Future<Map<String, String>> _retrieveAndDecryptDataFromPrefs(
     SharedPreferences sharedPreferences,
   ) async {
     final encryptedUsername = sharedPreferences.getString('username') ?? '';
