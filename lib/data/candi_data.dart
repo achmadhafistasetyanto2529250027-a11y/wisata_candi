@@ -1,7 +1,5 @@
 import 'package:wisata_candi/models/candi.dart';
 
-// Data dummy: List berisi objek Candi.
-// Dipakai oleh HomeScreen, SearchScreen, dan DetailScreen.
 var candiList = [
   Candi(
     name: 'Candi Borobudur',
@@ -19,8 +17,6 @@ var candiList = [
     ],
     isFavorite: false,
   ),
-  // Data berikut contoh buatan sendiri.
-  // Ganti nama aset dan URL sesuai sumber daya dari dosen.
   Candi(
     name: 'Candi Prambanan',
     location: 'Sleman, DI Yogyakarta',

@@ -3,22 +3,20 @@ import 'package:wisata_candi/screens/favorite_screen.dart';
 import 'package:wisata_candi/screens/home_screen.dart';
 import 'package:wisata_candi/screens/profile_screen.dart';
 import 'package:wisata_candi/screens/search_screen.dart';
-import 'package:wisata_candi/screens/sign_in_screens.dart';
-import 'package:wisata_candi/screens/sign_up_screens.dart';
+import 'package:wisata_candi/screens/sign_in_screen.dart';
+import 'package:wisata_candi/screens/sign_up_screen.dart';
 
-// Titik awal program. runApp() menjalankan widget root.
 void main() {
   runApp(const MyApp());
 }
 
-// Widget root: mengatur judul, tema global, dan layar awal.
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      debugShowCheckedModeBanner: false, // menyembunyikan label "DEBUG"
+      debugShowCheckedModeBanner: false,
       title: 'Wisata Candi',
       theme: ThemeData(
         appBarTheme: const AppBarTheme(
@@ -33,12 +31,9 @@ class MyApp extends StatelessWidget {
             .copyWith(primary: Colors.deepPurple, surface: Colors.deepPurple[50]),
         useMaterial3: true,
       ),
-      // Layar pertama. Rute '/' otomatis mengarah ke home.
-      home: const MainScreen(),
       initialRoute: '/',
-      // Peta rute: nama rute -> layar tujuan.
-      // Dipanggil lewat Navigator.pushNamed(context, '/signin').
       routes: {
+        '/': (context) => const MainScreen(),
         '/homescreen': (context) => const HomeScreen(),
         '/signin': (context) => const SignInScreen(),
         '/signup': (context) => const SignUpScreen(),
@@ -47,9 +42,6 @@ class MyApp extends StatelessWidget {
   }
 }
 
-
-// Layar utama berisi BottomNavigationBar.
-// StatefulWidget karena item yang dipilih berubah.
 class MainScreen extends StatefulWidget {
   const MainScreen({super.key});
 
@@ -58,10 +50,8 @@ class MainScreen extends StatefulWidget {
 }
 
 class _MainScreenState extends State<MainScreen> {
-  // Indeks tab yang sedang aktif
   int _currentIndex = 0;
 
-  // Daftar layar sesuai urutan item navigasi
   final List<Widget> _children = [
     const HomeScreen(),
     const SearchScreen(),
@@ -69,19 +59,14 @@ class _MainScreenState extends State<MainScreen> {
     const ProfileScreen(),
   ];
 
-  // build(): body menampilkan layar sesuai _currentIndex,
-  // bottomNavigationBar menampilkan bilah navigasi di bawah.
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       body: _children[_currentIndex],
       bottomNavigationBar: Theme(
-        // Mengubah warna latar bilah navigasi
         data: Theme.of(context).copyWith(canvasColor: Colors.deepPurple[50]),
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
-          // onTap: dipanggil saat item ditekan. setState memicu
-          // build ulang sehingga layar berganti.
           onTap: (index) {
             setState(() {
               _currentIndex = index;

@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../data/candi_data.dart';
 import '../models/candi.dart';
@@ -14,22 +14,22 @@ class FavoriteScreen extends StatefulWidget {
 class _FavoriteScreenState extends State<FavoriteScreen> {
   List<Candi> favoriteList = [];
 
-  // TODO: 1. Mengambil data candi yang difavoritkan
   Future<void> loadFavorite() async {
     final prefs = await SharedPreferences.getInstance();
-
+    final isSignedIn = prefs.getBool('isSignedIn') ?? false;
     List<Candi> favorites = [];
 
-    for (final candi in candiList) {
-      final isFavorite = prefs.getBool('favorite_${candi.name}') ?? false;
-
-      if (isFavorite) {
-        favorites.add(candi);
+    if (isSignedIn) {
+      for (final candi in candiList) {
+        final isFavorite = prefs.getBool('favorite_${candi.name}') ?? false;
+        candi.isFavorite = isFavorite;
+        if (isFavorite) {
+          favorites.add(candi);
+        }
       }
     }
 
     if (!mounted) return;
-
     setState(() {
       favoriteList = favorites;
     });

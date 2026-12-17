@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import 'package:wisata_candi/data/candi_data.dart';
 import 'package:wisata_candi/models/candi.dart';
 import 'package:wisata_candi/screens/detail_screen.dart';
@@ -11,7 +11,6 @@ class SearchScreen extends StatefulWidget {
 }
 
 class _SearchScreenState extends State<SearchScreen> {
-  // TODO: 1. Deklarasikan variabel yang dibutuhkan
   List<Candi> _filteredCandis = [];
   String _searchQuery = '';
   final TextEditingController _searchController = TextEditingController();
@@ -25,12 +24,10 @@ class _SearchScreenState extends State<SearchScreen> {
   void _searchCandi(String query) {
     setState(() {
       _searchQuery = query.trim();
-
       _filteredCandis = candiList.where((candi) {
         final name = candi.name.toLowerCase();
         final location = candi.location.toLowerCase();
         final search = query.toLowerCase();
-
         return name.contains(search) || location.contains(search);
       }).toList();
     });
@@ -45,12 +42,9 @@ class _SearchScreenState extends State<SearchScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // TODO: 2. Buat appbar dengan judul Pencarian Candi
       appBar: AppBar(title: const Text('Pencarian Candi')),
-      // TODO: 3. Buat body berupa Column
       body: Column(
         children: [
-          // TODO: 4. Buat TextField pencarian sebagai anak dari Column
           Padding(
             padding: const EdgeInsets.all(16),
             child: Container(
@@ -64,12 +58,12 @@ class _SearchScreenState extends State<SearchScreen> {
                 onChanged: _searchCandi,
                 decoration: InputDecoration(
                   hintText: 'Cari candi ...',
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search),
                   border: InputBorder.none,
-                  focusedBorder: OutlineInputBorder(
+                  focusedBorder: const OutlineInputBorder(
                     borderSide: BorderSide(color: Colors.deepPurple),
                   ),
-                  contentPadding: EdgeInsets.symmetric(
+                  contentPadding: const EdgeInsets.symmetric(
                     horizontal: 16,
                     vertical: 12,
                   ),
@@ -86,7 +80,6 @@ class _SearchScreenState extends State<SearchScreen> {
               ),
             ),
           ),
-          // TODO: 5. Buat ListView hasil pencarian sebagai anak dari Column
           Expanded(
             child: _filteredCandis.isEmpty
                 ? Center(

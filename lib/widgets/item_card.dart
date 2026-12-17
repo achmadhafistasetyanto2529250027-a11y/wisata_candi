@@ -1,9 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/material.dart';
 import '../models/candi.dart';
 import '../screens/detail_screen.dart';
 
 class ItemCard extends StatelessWidget {
-  // TODO: 1. Deklarasi variabel yang dibutuhkan dan pasang pada konstruktor
   final Candi candi;
   final VoidCallback? onReturn;
 
@@ -11,31 +10,26 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // TODO: 6. Implementasi routing ke DetailScreen
     return InkWell(
-      onTap: () async { 
+      onTap: () async {
         await Navigator.push(
-          context, 
+          context,
           MaterialPageRoute(
             builder: (context) => DetailScreen(candi: candi),
           ),
         );
-
         onReturn?.call();
       },
       child: Card(
-        // TODO: 2. Tetapkan parameter shape, margin, dan elevation
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(15),
         ),
-        margin: EdgeInsets.all(4),
+        margin: const EdgeInsets.all(4),
         elevation: 1,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // TODO: 3. Buat Image sebagai anak dari Column
             Expanded(
-              // TODO: 7. Implementasi Hero animation
               child: Hero(
                 tag: candi.imageAsset,
                 child: ClipRRect(
@@ -48,7 +42,6 @@ class ItemCard extends StatelessWidget {
                 ),
               ),
             ),
-            // TODO: 4. Buat Text sebagai anak dari Column
             Padding(
               padding: const EdgeInsets.only(left: 16, top: 8),
               child: Text(
@@ -59,7 +52,6 @@ class ItemCard extends StatelessWidget {
                 ),
               ),
             ),
-            // TODO: 5. Buat Text sebagai anak dari Column
             Padding(
               padding: const EdgeInsets.only(left: 16, bottom: 8),
               child: Text(
